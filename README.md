@@ -47,15 +47,25 @@ This ensures the middleware runs globally on every incoming request.
 - If the cache is missing or older than one hour, it attempts to refresh from `https://bad-ip.mattitja.cloud/api/json`.
 - If the IP is found in the list, the request is blocked with a `418` response.
 
-## Cached file location
+## Cache location
 
-Cached data is stored at:
+Cached data is stored using Laravel's Cache facade (default: file driver):
 
 ```
-storage/app/private/bad_ips.json
+storage/framework/cache/data/
 ```
 
-Delete this file to force a refresh.
+To clear the cache and force a refresh:
+
+```bash
+php artisan cache:forget bad-ip-blocker
+```
+
+Or clear all cache:
+
+```bash
+php artisan cache:clear
+```
 
 ## Example response when blocked
 
